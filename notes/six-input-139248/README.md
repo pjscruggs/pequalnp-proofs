@@ -39,3 +39,13 @@ tail -n +2 eleven-gate-results.txt | while read -r unit table states; do
     fi
 done
 ```
+
+The expanded audit covers 291 distinct six-input construction rows from the December 4 desk snapshots. The first snapshot had 281 such rows, and the refresh added ten distinct tables. Two enumerations finished on every row. The unrestricted run visited 340,911,765 states in total. The other run split each cap by NOT count and finished all 1,603 cases. Its lower limit on the NOT count uses the maximum number of true-to-false drops along an increasing input chain. All tables depend on all six inputs and therefore need at least five binary gates. These two limits leave the NOT counts shown for each table. [Unrestricted counts](unrestricted-results.txt) · [Counts by NOT budget](construction-rows.txt)
+
+## L-meta-139106 needs exactly twelve gates
+
+The desk also assigned L-meta-139106, table `430717921945890730`, at a cap of eleven. The unrestricted run exhausted eleven gates after 221,560 visits and returned a witness at twelve. The [complete Lean proof](Exact139106.lean) establishes the twelve-gate upper bound and the matching lower bound in the desk's circuit model.
+
+The lower bound has two parts. Even when inversions are free, a kernel-checked finite search excludes every circuit with at most nine binary gates. On the increasing chain of row masks 10, 14, 31 and 63, the outputs are true, false, true and false. That forces at least two charged NOT gates. Therefore a circuit computing this table needs at least ten binary gates and two NOTs. The explicit twelve-gate circuit attains the bound.
+
+Lean 4.36.0 elaborated the full theorem in 191.93 seconds. A separate `leanchecker Exact139106` run accepted it in 150.48 seconds. The axiom audit reported only `propext`, `Classical.choice`, and `Quot.sound`. The SHA-256 of the checked source is `35838a4e0f7525199dd41b2110e44722c5d44a15ab19ebe0c33111a16c0a7038`.
