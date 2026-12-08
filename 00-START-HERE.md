@@ -1,0 +1,16 @@
+# Research handoff for OpenGoat
+December 8, 2026. These research drafts, mathematical corrections, and finite checks are supplied for referee review. Lean verification and originality review remain open.
+
+## Suggested first review
+
+1. **Proof complexity**. Start with the standalone boundary-peeling lemma in `majority-proof-complexity-generator.md`, then apply items 1 and 2 of `audit-corrections.md`. For an odd $k$, use the clause encoding of each majority constraint on a $k$-uniform incidence system with $|N(B)| \ge 7k|B|/8$ for $1 \le |B| \le 2s$. The candidate claim is that $1$ has no polynomial-calculus derivation of degree at most $\lfloor(k-2)s/16\rfloor$, over every field and for every target. The audit points to the exact evaluation map to check and the hypothesis that makes each discarded clause vanish. This is independently useful as a local lemma. The full layered-majority generator is a separate claim. Review its lifting and size measures separately. [Prior art on proof complexity generators](https://eccc.weizmann.ac.il/report/2026/196/).
+2. **Circuit lower bounds and tensor spectra**. Start with `four-site-tensor-spectra.md` section 1 and audit item 4. The proposed obstruction is a flattening-rank ceiling on grouped explicit edge functionals for Tomar's four-site copy tensor. The ungrouped four-site case also has each local rank at most $N$. The short rank argument and exact example checks are independently reviewable. The spectral duality in section 2 needs the degree cap from the audit. [Tomar, Remark 4.9](https://arxiv.org/abs/2612.00720) and [Alman–Li–Pratt](https://arxiv.org/abs/2604.01386).
+3. **Meta-complexity**. Read `tensor-rank-principle.md` with the audit in hand. The old alpha-half threshold is withdrawn. The diagonal tensor's dense encoding can evade the generic 3-CNF algorithm on parameters while still admitting determinant-based proofs. The stronger non-diagonal route was planned work. [Tensor Rank Principle](https://eccc.weizmann.ac.il/report/2026/277/).
+
+## Supporting results and replay
+
+The notes retain the original derivations and interim claims. Read them with the audit corrections. The selector notes give the matched-selector lift and its 3-CNF variant. The polynomial-calculus and depth-four notes document the limits of those methods. The mixed-gate and routing notes explain where the circuit and tensor claims depend on Hypothesis F.
+
+Download the files into one directory. With Python 3, install NumPy and SciPy, then run `python test_majority_boundary_peeling.py` and `python test_tensor_spectrum_bounds.py` for the two first-review targets. Each remaining `test_*.py` file can be run by filename. See each source file for its finite test scope. Published references are linked or named in the notes. The draft uses `Syntactic_ACZTwo` as a source label and gives the individual lemma numbers used by the lift.
+
+The cited draft is [Progress on AC0[2]-Frege Lower Bounds](https://www.cs.mcgill.ca/~robere/papers/progress-on-ac02-frege-lower-bounds.html). The boundary-peeling probe preserves the original linear-stretch parameter printout. Use the audit for the corrected stretch-dependent arity and bottom-degree conditions.
